@@ -5,7 +5,7 @@ import streamlit as st
 
 
 st.set_page_config(
-    page_title="VisionGuard AI",
+    page_title="Inspectra AI",
     page_icon="🔍",
     layout="wide"
 )
@@ -65,7 +65,7 @@ st.markdown(
 
 st.markdown(
     '<div class="hero">'
-    '<div class="hero-title">🔍 VisionGuard AI</div>'
+    '<div class="hero-title">🔍 Inspectra AI</div>'
     '<div class="hero-subtitle">AI-Powered Industrial Defect Detection</div>'
     '</div>',
     unsafe_allow_html=True
@@ -79,7 +79,7 @@ with st.sidebar.container(border=True):
     st.markdown("**Dataset**  \nMVTec AD (Bottle)")
     st.markdown("**Stack**  \nFastAPI + Streamlit")
 
-st.sidebar.caption("VisionGuard AI - Industrial Quality Inspection")
+st.sidebar.caption("Inspectra AI - Industrial Quality Inspection")
 
 
 try:
@@ -236,4 +236,4 @@ if uploaded_file is not None:
 
 st.divider()
 
-st.caption("VisionGuard AI | PyTorch + FastAPI + Streamlit")
+st.caption("Inspectra AI | PyTorch + FastAPI + Streamlit")
