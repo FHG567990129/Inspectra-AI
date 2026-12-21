@@ -418,8 +418,9 @@ GitHub: [FHG567990129](https://github.com/FHG567990129)
 
 **Inspectra AI — Bringing Intelligence to Industrial Quality Inspection.**
 
-<img width="1102" height="930" alt="image" src="https://github.com/user-attachments/assets/bfb7daaa-9381-44c7-a74d-151ad9eac0fb" />
-<img width="1082" height="942" alt="image" src="https://github.com/user-attachments/assets/8a616151-63b5-48df-9003-5ec0230b1899" />
+<img width="1107" height="921" alt="image" src="https://github.com/user-attachments/assets/2f6c0b0a-1820-447b-ad5e-a58aa4079ffa" />
+<img width="920" height="930" alt="image" src="https://github.com/user-attachments/assets/5e3bac21-c8cc-484f-b052-0caa756df13d" />
+
 
 
 
