@@ -94,4 +94,3 @@ class AnomalyPredictor:
             "anomaly_map": anomaly_map.squeeze().cpu().numpy(),
             "original_size": original_size
         }
-    
