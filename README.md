@@ -195,11 +195,11 @@ Please review the dataset licence and attribution requirements before redistribu
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/FHG567990129/VisionGuard-AI.git
+git clone https://github.com/FHG567990129/Inspectra-AI.git
 ```
 
 ```bash
-cd VisionGuard-AI
+cd Inspectra-AI
 ```
 
 ### 2. Create a virtual environment

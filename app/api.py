@@ -16,7 +16,7 @@ from app.inference import AnomalyPredictor
 
 
 app = FastAPI(
-    title="VisionGuard AI API",
+    title="Inspectra AI API",
     description="Industrial bottle defect detection using PyTorch",
     version="1.0.0"
 )
@@ -30,7 +30,7 @@ predictor = AnomalyPredictor()
 def health_check():
     return {
         "status": "healthy",
-        "model": "VisionGuard AI",
+        "model": "Inspectra AI",
         "category": "bottle"
     }
 
@@ -42,7 +42,7 @@ def create_heatmap(anomaly_map):
     plt.figure(figsize=(5, 5))
     plt.imshow(anomaly_map, cmap="jet")
     plt.colorbar(label="Anomaly intensity")
-    plt.title("VisionGuard AI Anomaly Heatmap")
+    plt.title("Inspectra AI Anomaly Heatmap")
     plt.axis("off")
     plt.tight_layout()
 

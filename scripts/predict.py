@@ -32,7 +32,7 @@ def main():
 
     result = predictor.predict(image_path)
 
-    print("\nVISIONGUARD AI PREDICTION")
+    print("\nINSPECTRA AI PREDICTION")
     print("------------------------")
 
     print("Prediction:", result["prediction"])
