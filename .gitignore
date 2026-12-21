@@ -1,0 +1,28 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local configuration
+.env
+.vscode/
+
+# Dataset
+data/
+
+# Generated model artifacts
+artifacts/*.pt
+artifacts/**/*.pt
+
+# Generated results
+results/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+    "category": "bottle",
+    "threshold": 2.6868867397308347,
+    "memory_size": 1000,
+    "feature_dimension": 384,
+    "image_size": 224,
+    "seed": 42,
+    "calibration_images": 20
+}
