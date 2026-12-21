@@ -21,8 +21,8 @@ def main():
     parser.add_argument(
         "--limit",
         type=int,
-        default=20,
-        help="Maximum images per test category"
+        default=0,
+        help="Maximum images per test category (0 = all)"
     )
 
     args = parser.parse_args()

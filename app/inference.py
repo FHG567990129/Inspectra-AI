@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 
 import torch
-import torch.nn.functional as F
 
 from app.model import FeatureExtractor
+from app.scoring import score_features
 from app.preprocessing import preprocess_image, load_image
 
 
@@ -17,6 +17,12 @@ class AnomalyPredictor:
         self.device = torch.device("cpu")
 
         artifact_dir = Path(artifact_dir)
+
+        if not (artifact_dir / "memory_bank.pt").exists():
+            raise FileNotFoundError(
+                f"{artifact_dir / 'memory_bank.pt'} not found. "
+                "Train the model first: python -m scripts.train"
+            )
 
         self.model = FeatureExtractor().to(self.device)
         self.model.eval()
@@ -48,37 +54,10 @@ class AnomalyPredictor:
 
         features = self.model(tensor)
 
-        batch, channels, height, width = features.shape
-
-        patches = features.permute(
-            0, 2, 3, 1
-        ).reshape(-1, channels)
-
-        distances = torch.cdist(
-            patches,
+        score, anomaly_map = score_features(
+            features,
             self.memory_bank
         )
-
-        nearest_distances = distances.min(
-            dim=1
-        ).values
-
-        anomaly_map = nearest_distances.reshape(
-            batch, 1, height, width
-        )
-
-        anomaly_map = F.interpolate(
-            anomaly_map,
-            size=(224, 224),
-            mode="bilinear",
-            align_corners=False
-        )
-
-        score = torch.quantile(
-            anomaly_map.flatten(1),
-            0.99,
-            dim=1
-        ).item()
 
         is_anomaly = score > self.threshold
 
