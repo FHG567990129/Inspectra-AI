@@ -253,3 +253,6 @@ docker rm visionguard-container
 ## Author
 
 Developed as an AI/ML engineering portfolio project.
+
+<img width="437" height="782" alt="image" src="https://github.com/user-attachments/assets/46f2fcf6-4950-48cd-a530-74bfa3b13b05" />
+
