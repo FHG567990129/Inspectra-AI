@@ -1,6 +1,7 @@
 
 import base64
 import io
+import logging
 import tempfile
 from pathlib import Path
 
@@ -10,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from PIL import Image, UnidentifiedImageError
 
 from app.inference import AnomalyPredictor
 
@@ -65,7 +67,7 @@ def create_heatmap(anomaly_map):
 
 
 @app.post("/predict")
-async def predict_image(file: UploadFile = File(...)):
+def predict_image(file: UploadFile = File(...)):
 
     allowed_extensions = {".jpg", ".jpeg", ".png"}
 
@@ -77,7 +79,7 @@ async def predict_image(file: UploadFile = File(...)):
             detail="Only JPG, JPEG and PNG images are supported."
         )
 
-    contents = await file.read()
+    contents = file.file.read()
 
     if not contents:
         raise HTTPException(
@@ -104,6 +106,15 @@ async def predict_image(file: UploadFile = File(...)):
             temp_path = Path(temp_file.name)
 
        
+        try:
+            with Image.open(temp_path) as image:
+                image.load()
+        except (UnidentifiedImageError, OSError, SyntaxError, ValueError):
+            raise HTTPException(
+                status_code=400,
+                detail="The file is not a valid image."
+            )
+
         result = predictor.predict(temp_path)
 
         
@@ -120,10 +131,14 @@ async def predict_image(file: UploadFile = File(...)):
             "heatmap_base64": heatmap_image
         }
 
-    except Exception as error:
+    except HTTPException:
+        raise
+
+    except Exception:
+        logging.exception("Prediction failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {str(error)}"
+            detail="Prediction failed. Check the server logs."
         )
 
     finally:
@@ -131,4 +146,4 @@ async def predict_image(file: UploadFile = File(...)):
         if temp_path is not None and temp_path.exists():
             temp_path.unlink()
 
-        await file.close()
+        file.file.close()

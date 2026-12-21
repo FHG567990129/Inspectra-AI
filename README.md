@@ -132,6 +132,8 @@ Inspectra-AI/
 │   ├── __init__.py
 │   ├── api.py
 │   ├── model.py
+│   ├── data.py
+│   ├── scoring.py
 │   ├── inference.py
 │   └── preprocessing.py
 │
@@ -152,8 +154,6 @@ Inspectra-AI/
 │   └── mvtec_anomaly_detection/
 │
 ├── results/
-│
-├── tests/
 │
 ├── requirements.txt
 ├── Dockerfile
@@ -231,12 +231,12 @@ The training script expects normal training images under:
 data/mvtec_anomaly_detection/bottle/train/good/
 ```
 
-The evaluation script also requires the corresponding test images and ground-truth labels.
+The evaluation script also requires the test images, with defect-free images in `test/good/`.
 
 ### 5. Train the model
 
 ```bash
-python scripts/train.py
+python -m scripts.train
 ```
 
 This generates the memory bank and calibrated threshold in:
@@ -245,7 +245,13 @@ This generates the memory bank and calibrated threshold in:
 artifacts/bottle/
 ```
 
-Ensure the required artifacts exist before starting the API.
+`memory_bank.pt` is not stored in Git, so you must train once before starting the API or building the Docker image. Train again whenever the scoring code changes.
+
+To check a single image:
+
+```bash
+python -m scripts.predict --image path/to/image.png
+```
 
 ---
 
@@ -337,7 +343,7 @@ The project includes an evaluation script for measuring image-level anomaly dete
 Run:
 
 ```bash
-python scripts/evaluate.py
+python -m scripts.evaluate
 ```
 
 The evaluation includes:

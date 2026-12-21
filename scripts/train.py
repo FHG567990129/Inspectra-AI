@@ -6,11 +6,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 
 from torch.utils.data import DataLoader
 
 from app.model import FeatureExtractor
+from app.scoring import score_features
 from app.data import (
     NormalImageDataset,
     get_normal_images
@@ -26,7 +26,6 @@ ARTIFACT_DIR = Path("artifacts/bottle")
 
 MAX_MEMORY_SIZE = 1000
 BATCH_SIZE = 4
-CALIBRATION_LIMIT = 20
 SEED = 42
 
 DEVICE = torch.device("cpu")
@@ -51,25 +50,12 @@ def get_anomaly_score(model, image, memory_bank):
 
     with torch.inference_mode():
 
-        features = model(image)
-
-        patches = features.permute(
-            0, 2, 3, 1
-        ).reshape(-1, features.shape[1])
-
-        distances = torch.cdist(
-            patches,
+        score, _ = score_features(
+            model(image),
             memory_bank
         )
 
-        nearest_distances = distances.min(dim=1).values
-
-        score = torch.quantile(
-            nearest_distances,
-            0.99
-        )
-
-    return score.item()
+    return score
 
 
 def main():
@@ -101,7 +87,7 @@ def main():
 
     calibration_files = image_paths[
         :calibration_count
-    ][:CALIBRATION_LIMIT]
+    ]
 
     fitting_files = image_paths[
         calibration_count:
