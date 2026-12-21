@@ -1,258 +1,416 @@
-# VisionGuard AI – Industrial Defect Detection
+# Inspectra AI
+### Intelligent Industrial Vision & Anomaly Detection
 
-An industrial anomaly detection project built using PyTorch and a pretrained ResNet18 feature extractor.
+**Inspectra AI** is an AI-powered industrial visual inspection system designed to identify defects and anomalies in product images using deep learning and computer vision.
 
-## 1. Project Overview
+Built with **PyTorch, FastAPI, Streamlit, and Docker**, the project demonstrates an end-to-end machine learning application, from feature extraction and anomaly detection to API deployment and interactive visualization.
 
-VisionGuard AI identifies unusual visual patterns in industrial bottle images.
+---
 
-The system learns normal visual patterns from defect-free images and detects anomalies by comparing new image features against a memory bank of normal features.
+## Project Overview
 
-## 2. Technology Stack
+Traditional industrial quality inspection often requires manual examination, which can be time-consuming and inconsistent.
+
+Inspectra AI aims to automate visual inspection by learning patterns from normal product images and identifying deviations that may indicate defects.
+
+The current implementation focuses on the **Bottle category** of the MVTec Anomaly Detection (MVTec AD) dataset.
+
+### Key Features
+
+- Deep-learning-based visual anomaly detection.
+- ResNet18 feature extraction using pretrained weights.
+- Memory-bank-based nearest-neighbor anomaly scoring.
+- Image-level anomaly classification.
+- Approximate anomaly localization through heatmaps.
+- FastAPI REST API for model inference.
+- Streamlit dashboard for interactive image inspection.
+- Docker support for backend deployment.
+
+---
+
+## System Architecture
+
+```text
+              User
+               |
+               v
+       Streamlit Frontend
+               |
+          HTTP Request
+               |
+               v
+         FastAPI Backend
+               |
+               v
+       PyTorch Model
+               |
+       ResNet18 Feature
+          Extraction
+               |
+               v
+         Memory Bank
+               |
+       Nearest Neighbor
+          Comparison
+               |
+               v
+       Anomaly Score
+               |
+          Threshold
+               |
+               v
+       Prediction Result
+               |
+        Anomaly Heatmap
+               |
+               v
+       Streamlit Dashboard
+```
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python 3.12 |
+| Deep Learning | PyTorch |
+| Computer Vision | Torchvision |
+| Feature Extractor | ResNet18 |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| API Communication | Requests |
+| Model Deployment | Docker |
+| Dataset | MVTec AD |
+
+---
+
+## Model Architecture
+
+Inspectra AI uses a lightweight, PatchCore-inspired anomaly detection approach.
+
+### 1. Feature Extraction
+
+A pretrained ResNet18 model extracts visual features from input images.
+
+Features from intermediate ResNet18 layers are combined to capture both local details and higher-level visual patterns.
+
+### 2. Memory Bank
+
+Feature representations extracted from normal training images are stored in a memory bank.
+
+This memory bank represents the learned characteristics of normal products.
+
+### 3. Anomaly Detection
+
+During inference:
+
+- Extract features from the input image.
+- Compare input features against the normal-feature memory bank.
+- Calculate nearest-neighbor distances.
+- Generate an anomaly score and approximate anomaly map.
+
+### 4. Classification
+
+The anomaly score is compared against a threshold calibrated using normal calibration images.
+
+The system produces one of two predictions:
+
+- **NORMAL:** No anomaly detected above the threshold.
+- **DEFECTIVE:** Anomaly score exceeds the threshold.
+
+> Note: This is a PatchCore-inspired implementation, not an exact reproduction of the original PatchCore algorithm. The anomaly score is not a probability, and the heatmap is an approximate localization visualization.
+
+---
+
+## Project Structure
+
+```text
+Inspectra-AI/
+│
+├── app/
+│   ├── __init__.py
+│   ├── api.py
+│   ├── model.py
+│   ├── inference.py
+│   └── preprocessing.py
+│
+├── frontend/
+│   └── streamlit_app.py
+│
+├── artifacts/
+│   └── bottle/
+│       ├── memory_bank.pt
+│       └── threshold.json
+│
+├── scripts/
+│   ├── train.py
+│   ├── predict.py
+│   └── evaluate.py
+│
+├── data/
+│   └── mvtec_anomaly_detection/
+│
+├── results/
+│
+├── tests/
+│
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
+
+*Generated model artifacts may be excluded from Git. Generate them locally using the training instructions if they are not included in the repository.*
+
+---
+
+## Dataset
+
+This project uses the **MVTec Anomaly Detection (MVTec AD)** dataset.
+
+- Dataset: MVTec AD
+- Current category: Bottle
+- Training: Normal product images
+- Testing: Normal and defective product images
+
+Dataset source:
+
+[Download MVTec AD from Kaggle](https://www.kaggle.com/datasets/ipythonx/mvtec-ad?resource=download)
+
+Please review the dataset licence and attribution requirements before redistributing the data or using the project commercially.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
 
 - Python 3.12
-- PyTorch
-- Torchvision
-- ResNet18
-- NumPy
-- OpenCV
-- Scikit-learn
-- Matplotlib
-- FastAPI (planned integration)
-- Docker (planned deployment)
+- Git
+- VS Code (recommended)
+- Docker Desktop (for containerized backend deployment)
 
-## 3. Model Architecture
-
-This project implements a lightweight, PatchCore-inspired anomaly detection approach.
-
-Main components:
-
-1. A pretrained ResNet18 extracts visual features.
-2. Features from intermediate ResNet layers are combined.
-3. A memory bank stores representative normal feature patches.
-4. Nearest-neighbor distances measure visual differences.
-5. A calibrated threshold is used to classify images as normal or defective.
-
-The ResNet18 feature extractor is frozen; its weights are not updated during this process.
-
-## 4. Dataset
-
-Dataset: MVTec Anomaly Detection (MVTec AD)
-
-Category: Bottle
-
-The project uses normal training images and normal/defective test images.
-
-Download the dataset separately from the official MVTec website or an authorized dataset source.
-
-The dataset is not included in this repository. Please follow its licence terms.
-
-## 5. Project Setup
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/FHG567990129/VisionGuard-AI.git
+```
+
+```bash
 cd VisionGuard-AI
 ```
 
-Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
-py -3.12 -m venv .venv
+python -m venv .venv
 ```
 
-Activate it on Windows PowerShell:
+Activate on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install PyTorch for CPU:
+### 3. Install dependencies
 
 ```bash
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-Install other dependencies:
+### 4. Prepare the dataset
 
-```bash
-python -m pip install -r requirements.txt
-```
+Download the MVTec AD dataset and place the Bottle category in the expected dataset directory.
 
-## 6. Dataset Organization
-
-Place the bottle category in:
+The training script expects normal training images under:
 
 ```text
-data/mvtec_anomaly_detection/bottle/
+data/mvtec_anomaly_detection/bottle/train/good/
 ```
 
-Expected structure:
+The evaluation script also requires the corresponding test images and ground-truth labels.
 
-```text
-bottle/
-├── train/
-│   └── good/
-├── test/
-│   ├── good/
-│   ├── broken_large/
-│   ├── broken_small/
-│   └── contamination/
-└── ground_truth/
-```
-
-Verify the dataset:
+### 5. Train the model
 
 ```bash
-python -m app.check_dataset
+python scripts/train.py
 ```
 
-## 7. Train the Anomaly Detection Pipeline
-
-```bash
-python -m scripts.train
-```
-
-This extracts normal features, creates a memory bank and calculates an anomaly threshold.
-
-The generated artifacts are saved under:
+This generates the memory bank and calibrated threshold in:
 
 ```text
 artifacts/bottle/
 ```
 
-## 8. Predict an Image
+Ensure the required artifacts exist before starting the API.
 
-```bash
-python -m scripts.predict --image "path/to/image.png"
-```
+---
 
-The prediction includes:
+## Running the Application
 
-- Normal or defective classification
-- Anomaly score
-- Detection threshold
-- Anomaly heatmap
+Inspectra AI uses two separate services: FastAPI for inference and Streamlit for the user interface.
 
-The anomaly score is not a probability.
+### 1. Start FastAPI
 
-## 9. Evaluate Model Performance
-
-Run:
-
-```bash
-python -m scripts.evaluate
-```
-
-For a smaller evaluation:
-
-```bash
-python -m scripts.evaluate --limit 5
-```
-
-The evaluation reports image-level AUROC, confusion matrix, precision, recall and F1-score.
-
-## 10. Project Limitations
-
-- Currently focused on the MVTec AD bottle category.
-- Uses a frozen pretrained ResNet18.
-- Uses a lightweight PatchCore-inspired memory-bank approach, not the original PatchCore implementation.
-- Heatmaps provide approximate anomaly localization.
-- Current evaluation focuses on image-level metrics.
-
-## 11. Future Improvements
-
-- Add more MVTec AD categories.
-- Integrate a FastAPI prediction service.
-- Add Docker deployment.
-- Implement pixel-level anomaly evaluation.
-- Improve inference speed and model efficiency.
-
-## 12. Project Status
-
-- [x] Dataset preparation
-- [x] Feature extraction
-- [x] Memory bank creation
-- [x] Anomaly threshold calibration
-- [x] Image prediction
-- [x] Model evaluation
-- [x] FastAPI integration
-- [x] Docker deployment
-
-
-## 13. FastAPI Integration
-
-VisionGuard AI provides a REST API built using FastAPI.
-
-### Start the API server
+Open the first terminal:
 
 ```bash
 python -m uvicorn app.api:app --reload
 ```
 
-### API Endpoints
+Backend:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 2. Start Streamlit
+
+Open a second terminal and activate the same virtual environment.
+
+Run:
+
+```bash
+python -m streamlit run frontend/streamlit_app.py
+```
+
+Frontend:
+
+`http://localhost:8501`
+
+### 3. Perform inference
+
+1. Open the Streamlit dashboard.
+2. Upload a JPG, JPEG, or PNG product image.
+3. Click **Analyze Image**.
+4. View the prediction and anomaly score.
+5. Inspect the generated anomaly heatmap.
+
+---
+
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Check API health |
-| POST | `/predict` | Upload an image and receive a prediction |
+| GET | `/health` | Check backend availability |
+| POST | `/predict` | Upload an image and receive an anomaly prediction |
 
-### API Documentation
+Interactive API documentation:
 
-Open the interactive Swagger documentation:
+`http://127.0.0.1:8000/docs`
 
-```text
-http://127.0.0.1:8000/docs
-```
+---
 
-The prediction response contains the classification, anomaly score, detection threshold and Base64-encoded anomaly heatmap.
+## Docker Deployment
 
+The current Dockerfile packages the FastAPI backend and its model artifacts.
 
-
-## 14. Docker Deployment
-
-VisionGuard AI can be packaged and executed using Docker.
-
-### Build Docker Image
+### Build the Docker image
 
 ```bash
-docker build -t visionguard-ai:latest .
+docker build -t inspectra-ai:latest .
 ```
 
-### Run Docker Container
+### Run the container
 
 ```bash
-docker run -d --name visionguard-container -p 8000:8000 visionguard-ai:latest
+docker run -d --name inspectra-container -p 8000:8000 inspectra-ai:latest
 ```
 
-### Access API Documentation
+Access the API:
 
-Open:
+`http://127.0.0.1:8000/docs`
 
-http://127.0.0.1:8000/docs
+The Streamlit frontend currently runs separately using the local Streamlit command described above.
 
-### Check Container Logs
+---
+
+## Model Evaluation
+
+The project includes an evaluation script for measuring image-level anomaly detection performance.
+
+Run:
 
 ```bash
-docker logs visionguard-container
+python scripts/evaluate.py
 ```
 
-### Stop Container
+The evaluation includes:
 
-```bash
-docker stop visionguard-container
-```
+- AUROC
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
 
-### Remove Container
+Actual evaluation results should be added here after running the evaluation script. No performance values are assumed or fabricated.
 
-```bash
-docker rm visionguard-container
-```
+---
+
+## Limitations
+
+- The current implementation focuses on the Bottle category.
+- The model uses a lightweight PatchCore-inspired approach.
+- Heatmaps provide approximate anomaly localization rather than precise defect segmentation.
+- Anomaly scores are distance-based scores, not calibrated probabilities.
+- CPU inference may take longer than GPU inference.
+- Pretrained ResNet18 weights may need to be downloaded if they are not cached.
+- Performance on other product categories requires additional training and evaluation.
+
+---
+
+## Future Improvements
+
+- Extend support to additional MVTec AD categories.
+- Improve anomaly localization and segmentation.
+- Add model performance visualizations.
+- Improve inference speed and memory efficiency.
+- Add automated testing and CI/CD integration.
+- Deploy the complete frontend and backend using Docker Compose.
+- Explore more advanced anomaly detection architectures.
+
+---
+
+## Learning Outcomes
+
+This project demonstrates practical experience with:
+
+- Deep learning and computer vision.
+- Transfer learning using pretrained CNNs.
+- Feature extraction and nearest-neighbor search.
+- Unsupervised anomaly detection.
+- Model evaluation and threshold calibration.
+- Building REST APIs using FastAPI.
+- Developing interactive ML dashboards using Streamlit.
+- Containerizing machine learning applications using Docker.
+
+---
 
 ## Author
 
-Developed as an AI/ML engineering portfolio project.
+**Sujoy Ghosh**
+
+AI / Machine Learning Engineering Portfolio Project
+
+GitHub: [FHG567990129](https://github.com/FHG567990129)
+
+---
+
+## Acknowledgements
+
+- [MVTec Anomaly Detection Dataset](https://www.mvtec.com/company/research/datasets/mvtec-ad)
+- [PyTorch](https://pytorch.org/)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [Streamlit](https://streamlit.io/)
+
+---
+
+**Inspectra AI — Bringing Intelligence to Industrial Quality Inspection.**
 
 <img width="1102" height="930" alt="image" src="https://github.com/user-attachments/assets/bfb7daaa-9381-44c7-a74d-151ad9eac0fb" />
 <img width="1082" height="942" alt="image" src="https://github.com/user-attachments/assets/8a616151-63b5-48df-9003-5ec0230b1899" />
